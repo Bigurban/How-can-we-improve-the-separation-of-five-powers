@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>보편적 수정 오권분립 (Modified Five-Branch System) 헌법 구조 청사진</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-sans: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* 토스트 알림 애니메이션 */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 상단 헤더 & 컨트롤 툴바 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1640px] mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
+        <!-- 타이틀 영역 -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-300 flex items-center justify-center shrink-0 shadow-sm font-bold text-lg">
+            五
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                보편적 수정 오권분립 헌법 구조 청사진
+              </h1>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Modified Five-Branch Architecture
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              구(舊) 국민대회 해체 · 비대칭 양원제 · 독립 고시(선관위)/감찰(결산) · 광역 지방 4권 교차감찰 · 3대 정부 형태 호환
+            </p>
+          </div>
+        </div>
+
+        <!-- 우측 컨트롤: 정부 형태 전환 + 내보내기 -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- 정부 형태 세그먼트 컨트롤 -->
+          <div class="inline-flex flex-wrap items-center p-1 bg-slate-100 rounded-xl border border-slate-200" role="group" aria-label="정부 형태 전환">
+            <button type="button" data-mode="universal"
+              class="mode-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer">
+              보편형 <span class="hidden sm:inline font-normal opacity-80">(표준)</span>
+            </button>
+            <button type="button" data-mode="presidential"
+              class="mode-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer">
+              대통령제
+            </button>
+            <button type="button" data-mode="parliamentary"
+              class="mode-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer">
+              의원내각제
+            </button>
+            <button type="button" data-mode="semi"
+              class="mode-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer">
+              이원정부제
+            </button>
+          </div>
+
+          <!-- 저장 버튼 그룹 -->
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-export-svg"
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 active:scale-[0.98] transition shadow-xs cursor-pointer"
+              title="현재 화면의 벡터(SVG) 파일 저장">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              SVG 저장
+            </button>
+            <button type="button" id="btn-export-png"
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.98] transition shadow-xs cursor-pointer"
+              title="현재 화면의 2x 고해상도 PNG 그림 파일 저장">
+              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              PNG 고해상도 저장
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 관계 레이어 필터 바 -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="관계 레이어 필터">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">레이어 필터:</span>
+          <button type="button" data-layer="all" class="layer-btn px-2.5 py-1 text-xs font-semibold rounded-full border transition cursor-pointer">
+            전체 보기
+          </button>
+          <button type="button" data-layer="exam" class="layer-btn px-2.5 py-1 text-xs font-semibold rounded-full border transition cursor-pointer">
+            ● 인사·선거 견제 (고시원)
+          </button>
+          <button type="button" data-layer="control" class="layer-btn px-2.5 py-1 text-xs font-semibold rounded-full border transition cursor-pointer">
+            ● 감사·결산 견제 (감찰원)
+          </button>
+          <button type="button" data-layer="exec_leg" class="layer-btn px-2.5 py-1 text-xs font-semibold rounded-full border transition cursor-pointer">
+            ● 입법·예산·행정 (정부형태)
+          </button>
+          <button type="button" data-layer="judicial_cross" class="layer-btn px-2.5 py-1 text-xs font-semibold rounded-full border transition cursor-pointer">
+            ● 사법·헌법·4원 교차추천
+          </button>
+          <button type="button" data-layer="local" class="layer-btn px-2.5 py-1 text-xs font-semibold rounded-full border transition cursor-pointer">
+            ● 지방 4권 및 교차감찰
+          </button>
+        </div>
+        <div class="text-xs text-slate-500 hidden md:flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+          도식 내 각 기관을 클릭하면 우측 인스펙터에서 세부 견제 원리를 확인할 수 있습니다.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 작업 영역: 좌측 SVG 다이어그램 + 우측 상세 인스펙터 -->
+  <main class="flex-1 max-w-[1640px] w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- 좌측: 고시인성 SVG 벡터 청사진 -->
+      <section class="lg:col-span-8 xl:col-span-9 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- 현재 선택된 정부 형태 요약 스트립 -->
+        <div id="mode-summary-bar" class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span id="mode-badge" class="px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800">보편형 (개방형 표준)</span>
+            <span id="mode-desc" class="text-slate-600 font-medium">행정원 상단 모듈 슬롯을 통해 대통령제·의원내각제·이원정부제 모두를 수용하는 범용 권력분립 인터페이스</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-mono">1280 × 1084 Vector Blueprint</div>
+        </div>
+
+        <!-- SVG 캔버스 래퍼 -->
+        <div class="p-2 sm:p-4 bg-[#F8FAFC] overflow-x-auto">
+          <div class="min-w-[880px] lg:min-w-0 w-full">
+            <!-- 독립 내보내기가 가능하도록 모든 스타일을 내부 <style>에 포함한 SVG -->
+            <svg id="blueprint-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1084" class="w-full h-auto block select-none" role="img" aria-label="보편적 수정 오권분립 헌법 구조 청사진">
+              <defs>
+                <!-- SVG 내장 스타일 (SVG/PNG 파일 저장 시 100% 동일하게 보존) -->
+                <style>
+                  .svg-root { font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif; }
+                  .t-banner { font-size: 15px; font-weight: 800; fill: #FFFFFF; letter-spacing: 0.3px; }
+                  .t-subbanner { font-size: 12px; font-weight: 700; fill: #334155; }
+                  .t-head { font-size: 14.5px; font-weight: 800; fill: #FFFFFF; }
+                  .t-head-dark { font-size: 13.5px; font-weight: 800; fill: #0F172A; }
+                  .t-tag { font-size: 10.5px; font-weight: 700; }
+                  .t-body { font-size: 11.3px; font-weight: 500; fill: #1E293B; }
+                  .t-body-bold { font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+                  .t-mini { font-size: 10.3px; font-weight: 600; fill: #334155; }
+                  .t-pill { font-size: 10.5px; font-weight: 700; }
+                  .t-sov-title { font-size: 15.5px; font-weight: 800; fill: #FFFFFF; letter-spacing: 0.4px; }
+                  .t-sov-item { font-size: 11px; font-weight: 600; fill: #E2E8F0; }
+                  .node-clickable { cursor: pointer; transition: opacity 0.25s ease, filter 0.2s ease; }
+                  .node-clickable:hover { filter: drop-shadow(0px 4px 10px rgba(15, 23, 42, 0.14)); }
+                  .edge-group { transition: opacity 0.25s ease; }
+                  .dimmed { opacity: 0.13 !important; }
+                  .active-node-outline { stroke: #0F172A; stroke-width: 3; stroke-dasharray: 6 3; fill: none; pointer-events: none; }
+                </style>
+
+                <!-- 화살표 마커 정의 (색상별) -->
+                <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3730A3"/>
+                </marker>
+                <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+                </marker>
+                <marker id="arr-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#BE123C"/>
+                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1D4ED8"/>
+                </marker>
+                <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+                </marker>
+                <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+                </marker>
+                <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F172A"/>
+                </marker>
+
+                <!-- 미세 그림자 필터 -->
+                <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+                </filter>
+              </defs>
+
+              <g class="svg-root">
+                <!-- 전체 배경 -->
+                <rect x="0" y="0" width="1280" height="1084" fill="#F8FAFC"/>
+
+                <!-- ========================================================= -->
+                <!-- 최상위 헌법 이중 테두리 프레임 (구 국민대회 해체 · 규범화) -->
+                <!-- ========================================================= -->
+                <rect x="14" y="14" width="1252" height="1056" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2"/>
+                <rect x="21" y="21" width="1238" height="1042" rx="13" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+
+                <!-- 상단 헌법 타이틀 배너 -->
+                <rect x="215" y="28" width="850" height="32" rx="16" fill="#0F172A"/>
+                <text x="640" y="49" text-anchor="middle" class="t-banner">
+                  헌 법 (憲法) : 최고 규범 및 국체  —  구(舊) 국민대회 해체 및 규범적 승계
+                </text>
+
+                <!-- 동적 정부 형태 상태 표시 서브 배너 (내보내기 시 현재 체제 명시) -->
+                <rect x="370" y="65" width="540" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+                <text id="svg-mode-subtitle" x="640" y="79" text-anchor="middle" class="t-subbanner">
+                  적용 정부 형태: 보편형 (개방형 표준 — 대통령제 · 의원내각제 · 이원정부제 호환)
+                </text>
+
+                <!-- ========================================================= -->
+                <!-- 관계 화살표 레이어 (노드 하단/배경에 정밀 배치) -->
+                <!-- ========================================================= -->
+
+                <!-- 1. 사법원 ↔ 고시원 (인사소송 심판 / 법관·행정인사 & 교차추천) -->
+                <g class="edge-group" data-layers="all exam judicial_cross">
+                  <path d="M 430 134 L 180 134 L 180 246" fill="none" stroke="#3730A3" stroke-width="2" marker-start="url(#arr-indigo)" marker-end="url(#arr-indigo)"/>
+                  <rect x="200" y="120" width="204" height="26" rx="13" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.3"/>
+                  <text x="302" y="137" text-anchor="middle" class="t-pill" fill="#312E81">인사소송 심판 ↔ 법관·행정인사</text>
+                </g>
+
+                <!-- 2. 사법원 ↔ 감찰원 (위법감찰 재판 / 사법비리 감찰 & 교차추천) -->
+                <g class="edge-group" data-layers="all control judicial_cross">
+                  <path d="M 850 134 L 1100 134 L 1100 246" fill="none" stroke="#3730A3" stroke-width="2" marker-start="url(#arr-indigo)" marker-end="url(#arr-indigo)"/>
+                  <rect x="876" y="120" width="204" height="26" rx="13" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.3"/>
+                  <text x="978" y="137" text-anchor="middle" class="t-pill" fill="#312E81">위법감찰 재판 ↔ 사법비리 감찰</text>
+                </g>
+
+                <!-- 3. 사법원 ↔ 행정원 (권한쟁의/위헌심판 · 행정소송) -->
+                <g class="edge-group" data-layers="all judicial_cross exec_leg">
+                  <path d="M 476 178 L 476 246" fill="none" stroke="#3730A3" stroke-width="2" marker-end="url(#arr-indigo)"/>
+                  <rect x="404" y="185" width="144" height="22" rx="11" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.2"/>
+                  <text x="476" y="200" text-anchor="middle" class="t-pill" fill="#312E81">행정소송 · 권한쟁의 심판</text>
+
+                  <path d="M 804 248 L 804 180" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+                  <rect x="734" y="185" width="140" height="22" rx="11" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.2"/>
+                  <text x="804" y="200" text-anchor="middle" class="t-pill" fill="#1E40AF">법령 집행 · 형식 임명</text>
+                </g>
+
+                <!-- 4. 고시원 ↔ 감찰원 (상호 인질 견제: 인사관리 ↔ 비리전담수사 + 교차추천) -->
+                <g class="edge-group" data-layers="all exam control judicial_cross">
+                  <path d="M 304 246 L 304 226 L 976 226 L 976 246" fill="none" stroke="#0F766E" stroke-width="2.2" marker-start="url(#arr-teal)" marker-end="url(#arr-crimson)"/>
+                  <rect x="506" y="213" width="268" height="25" rx="12.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+                  <text x="640" y="229.5" text-anchor="middle" class="t-pill" fill="#0F172A">고시↔감찰 상호 인질 (인사관리 ↔ 비리 전담수사)</text>
+                </g>
+
+                <!-- 5. 고시원 ↔ 행정원 (Gap 1: x=346..438) -->
+                <g class="edge-group" data-layers="all exam">
+                  <path d="M 346 368 L 436 368" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+                  <rect x="351" y="356" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.2"/>
+                  <text x="391" y="370.5" text-anchor="middle" class="t-pill" fill="#0F766E">공무원 인사</text>
+                </g>
+                <g class="edge-group" data-layers="all exam judicial_cross">
+                  <path d="M 438 416 L 348 416" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+                  <rect x="351" y="404" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.2"/>
+                  <text x="391" y="418.5" text-anchor="middle" class="t-pill" fill="#1E40AF">교차추천(1/4)</text>
+                </g>
+
+                <!-- 6. 감찰원 ↔ 행정원 (Gap 2: x=842..934) -->
+                <g class="edge-group" data-layers="all control">
+                  <path d="M 934 316 L 844 316" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arr-crimson)"/>
+                  <rect x="849" y="304" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.2"/>
+                  <text x="889" y="318.5" text-anchor="middle" class="t-pill" fill="#9F1239">직무·예산감찰</text>
+
+                  <path d="M 934 368 L 844 368" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arr-crimson)"/>
+                  <rect x="849" y="356" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.2"/>
+                  <text x="889" y="370.5" text-anchor="middle" class="t-pill" fill="#9F1239">기소·집행정지</text>
+                </g>
+                <g class="edge-group" data-layers="all control judicial_cross">
+                  <path d="M 842 416 L 932 416" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+                  <rect x="849" y="404" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.2"/>
+                  <text x="889" y="418.5" text-anchor="middle" class="t-pill" fill="#1E40AF">교차추천(1/4)</text>
+                </g>
+
+                <!-- 7. 고시원 ↔ 입법원 (좌측 하단 엘보우) -->
+                <g class="edge-group" data-layers="all exam">
+                  <path d="M 186 464 L 186 584 L 302 584" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+                  <rect x="148" y="572" width="150" height="23" rx="11.5" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.2"/>
+                  <text x="223" y="587" text-anchor="middle" class="t-pill" fill="#0F766E">후보 헌법검증 · 선거관리</text>
+                </g>
+                <g class="edge-group" data-layers="all exam judicial_cross">
+                  <path d="M 304 644 L 146 644 L 146 466" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+                  <rect x="148" y="632" width="150" height="23" rx="11.5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+                  <text x="223" y="647" text-anchor="middle" class="t-pill" fill="#92400E">교차추천 · 승인 · 독립예산</text>
+                </g>
+
+                <!-- 8. 감찰원 ↔ 입법원 (우측 하단 엘보우) -->
+                <g class="edge-group" data-layers="all control">
+                  <path d="M 1094 464 L 1094 584 L 978 584" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arr-crimson)"/>
+                  <rect x="982" y="572" width="150" height="23" rx="11.5" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.2"/>
+                  <text x="1057" y="587" text-anchor="middle" class="t-pill" fill="#9F1239">결산보고서 · 정치자금감찰</text>
+                </g>
+                <g class="edge-group" data-layers="all control judicial_cross">
+                  <path d="M 976 644 L 1134 644 L 1134 466" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+                  <rect x="982" y="632" width="150" height="23" rx="11.5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+                  <text x="1057" y="647" text-anchor="middle" class="t-pill" fill="#92400E">교차추천 · 승인 · 탄핵소추</text>
+                </g>
+
+                <!-- 9. 행정원 ↔ 입법원 (동적 정부 형태 반영 화살표) -->
+                <g class="edge-group" data-layers="all exec_leg">
+                  <!-- 민의원 -> 행정원 (상향) -->
+                  <path d="M 484 540 L 484 466" fill="none" stroke="#B45309" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+                  <rect x="406" y="502" width="156" height="23" rx="11.5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+                  <text id="edge-lower-to-exec" x="484" y="517" text-anchor="middle" class="t-pill" fill="#92400E">예산 편성 · 입법 통제</text>
+
+                  <!-- 행정원 -> 민의원 (하향) -->
+                  <path d="M 592 464 L 592 538" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+                  <rect x="514" y="472" width="156" height="23" rx="11.5" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+                  <text id="edge-exec-to-lower" x="592" y="487" text-anchor="middle" class="t-pill" fill="#1E40AF">법률/예산 협의 · 집행</text>
+                </g>
+
+                <!-- 헌법원 ↔ 행정원 (인사승인·탄핵 / 불해산 원칙) -->
+                <g class="edge-group" data-layers="all exec_leg judicial_cross">
+                  <path d="M 706 540 L 706 466" fill="none" stroke="#92400E" stroke-width="2" marker-end="url(#arr-amber)"/>
+                  <rect x="630" y="502" width="152" height="23" rx="11.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+                  <text id="edge-upper-to-exec" x="706" y="517" text-anchor="middle" class="t-pill" fill="#78350F">수장 임명승인 · 탄핵소추</text>
+
+                  <path d="M 806 464 L 806 538" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+                  <rect x="742" y="472" width="128" height="23" rx="11.5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+                  <text id="edge-exec-to-upper" x="806" y="487" text-anchor="middle" class="t-pill" fill="#1E40AF">헌법원 불해산 보장</text>
+                </g>
+
+                <!-- 10. [동적] 전체 국민 → 대통령 직선 화살표 (대통령제·이원정부제에서만 활성화) -->
+                <g id="edge-direct-president" class="edge-group" data-layers="all exec_leg" style="display: none;">
+                  <path d="M 60 1006 L 38 1006 L 38 484 L 380 484 L 380 304 L 436 304" fill="none" stroke="#1D4ED8" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+                  <rect x="224" y="472" width="144" height="24" rx="12" fill="#1D4ED8"/>
+                  <text id="edge-direct-president-label" x="296" y="488" text-anchor="middle" class="t-pill" fill="#FFFFFF">국민 직선 (대통령 선출)</text>
+                </g>
+
+                <!-- 11. 중앙-지방 분권 경계선 (행정부 수직 명령선 절단 + 2개 점선 핫라인) -->
+                <g class="edge-group" data-layers="all local">
+                  <line x1="36" y1="721" x2="1244" y2="721" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="8 6"/>
+                  <!-- 행정부 수직 명령선 절단 표식 -->
+                  <rect x="444" y="706" width="392" height="30" rx="15" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+                  <text x="640" y="725" text-anchor="middle" class="t-pill" fill="#991B1B">
+                    ✂ 중앙-지방 분권 경계 : 행정부 수직 직할 명령선 절단
+                  </text>
+                </g>
+
+                <!-- 중앙고시원 ↔ 지방고시원 (표준 공유 점선) -->
+                <g class="edge-group" data-layers="all exam local">
+                  <path d="M 102 464 L 102 746" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 4" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+                  <rect x="34" y="709" width="136" height="24" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3"/>
+                  <text x="102" y="725" text-anchor="middle" class="t-pill" fill="#0F766E">고시 표준 공유 (점선)</text>
+                </g>
+
+                <!-- 지방감찰원 → 중앙감찰원 (비상 이첩 핫라인 점선) -->
+                <g class="edge-group" data-layers="all control local">
+                  <path d="M 1178 748 L 1178 466" fill="none" stroke="#BE123C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-crimson)"/>
+                  <rect x="1096" y="709" width="154" height="24" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.3"/>
+                  <text x="1173" y="725" text-anchor="middle" class="t-pill" fill="#9F1239">비상 감찰 이첩 핫라인</text>
+                </g>
+
+                <!-- 12. 전체 국민 → 상향 6대 직접 통제 화살표 -->
+                <!-- 중앙 민의원 & 헌법원 직선 화살표 (중앙 회랑 통과) -->
+                <g class="edge-group" data-layers="all exec_leg exam">
+                  <path d="M 528 970 L 528 696" fill="none" stroke="#0F172A" stroke-width="2.1" marker-end="url(#arr-dark)"/>
+                  <rect x="462" y="925" width="132" height="23" rx="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+                  <text x="528" y="940" text-anchor="middle" class="t-pill" fill="#0F172A">민의원 직선 (권역비례)</text>
+
+                  <path d="M 752 970 L 752 696" fill="none" stroke="#0F172A" stroke-width="2.1" marker-end="url(#arr-dark)"/>
+                  <rect x="686" y="925" width="132" height="23" rx="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+                  <text x="752" y="940" text-anchor="middle" class="t-pill" fill="#0F172A">헌법원 직선 (소선거구)</text>
+                </g>
+
+                <!-- 지방 및 직접민주 통제 화살표 -->
+                <g class="edge-group" data-layers="all local">
+                  <path d="M 164 970 L 164 910" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+                  <rect x="96" y="925" width="136" height="23" rx="11.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="164" y="940" text-anchor="middle" class="t-pill" fill="#334155">지방선거 · 주민소환</text>
+
+                  <path d="M 358 970 L 358 910" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+                  <rect x="284" y="925" width="148" height="23" rx="11.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="358" y="940" text-anchor="middle" class="t-pill" fill="#334155">시민감찰 · 예산배심원</text>
+                </g>
+
+                <g class="edge-group" data-layers="all judicial_cross control local">
+                  <path d="M 922 970 L 922 910" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+                  <rect x="848" y="925" width="148" height="23" rx="11.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="922" y="940" text-anchor="middle" class="t-pill" fill="#334155">국민투표 (창제 · 복결)</text>
+
+                  <path d="M 1116 970 L 1116 910" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+                  <rect x="1044" y="925" width="144" height="23" rx="11.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="1116" y="940" text-anchor="middle" class="t-pill" fill="#334155">직접소환 · 정보공개청구</text>
+                </g>
+
+                <!-- 13. 광역 A ↔ 광역 B 수평 교차감찰 및 인사교류 화살표 -->
+                <g class="edge-group" data-layers="all local exam control">
+                  <path d="M 510 798 L 552 798" fill="none" stroke="#0F766E" stroke-width="2.4" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+                  <path d="M 728 798 L 770 798" fill="none" stroke="#0F766E" stroke-width="2.4" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+                  <path d="M 510 854 L 552 854" fill="none" stroke="#BE123C" stroke-width="2.4" marker-start="url(#arr-crimson)" marker-end="url(#arr-crimson)"/>
+                  <path d="M 728 854 L 770 854" fill="none" stroke="#BE123C" stroke-width="2.4" marker-start="url(#arr-crimson)" marker-end="url(#arr-crimson)"/>
+
+                  <!-- 중앙 수평 교차감찰 강조 카드 -->
+                  <rect x="554" y="772" width="172" height="106" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" filter="url(#card-shadow)"/>
+                  <rect x="554" y="772" width="172" height="26" rx="10" fill="#0F766E"/>
+                  <rect x="554" y="788" width="172" height="10" fill="#0F766E"/>
+                  <text x="640" y="789.5" text-anchor="middle" class="t-tag" fill="#FFFFFF">광역 간 수평 교차 견제</text>
+                  <text x="640" y="816" text-anchor="middle" class="t-body-bold" fill="#9F1239">⇄ 타 지역 교차 감찰</text>
+                  <text x="640" y="836" text-anchor="middle" class="t-body-bold" fill="#0F766E">⇄ 공무원 순환 교류</text>
+                  <rect x="564" y="848" width="152" height="22" rx="6" fill="#F1F5F9"/>
+                  <text x="640" y="863" text-anchor="middle" class="t-mini" fill="#334155">지역 토호 카르텔 원천 차단</text>
+                </g>
+
+
+                <!-- ========================================================= -->
+                <!-- 주요 기관 노드 카드 (클릭 시 우측 인스펙터 연동) -->
+                <!-- ========================================================= -->
+
+                <!-- [노드 1] 사법원 (司法院) -->
+                <g class="node-clickable" data-node="judiciary" data-layers="all judicial_cross exam control exec_leg" filter="url(#card-shadow)">
+                  <rect x="430" y="92" width="420" height="86" rx="12" fill="#EEF2FF" stroke="#312E81" stroke-width="2.2"/>
+                  <path d="M 430 104 Q 430 92 442 92 L 838 92 Q 850 92 850 104 L 850 124 L 430 124 Z" fill="#312E81"/>
+                  <text x="446" y="113" class="t-head">사법원 (司法院)</text>
+                  <rect x="688" y="98" width="148" height="20" rx="10" fill="#4338CA"/>
+                  <text x="762" y="112" text-anchor="middle" class="t-tag" fill="#E0E7FF">법치 수호 · 최종 심판자</text>
+                  <text x="446" y="145" class="t-body">• 오권(五權) 권한쟁의 심판 · 위헌법률 심사 · 최종 재판</text>
+                  <text x="446" y="165" class="t-body">• 고시원 인사소청 및 감찰원 위법처분 행정소송 최종 심판</text>
+                </g>
+
+                <!-- [노드 2] 고시원 (考試院) + 중앙선거관리위원회 -->
+                <g class="node-clickable" data-node="examination" data-layers="all exam judicial_cross local" filter="url(#card-shadow)">
+                  <rect x="60" y="248" width="286" height="216" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.2"/>
+                  <path d="M 60 260 Q 60 248 72 248 L 334 248 Q 346 248 346 260 L 346 282 L 60 282 Z" fill="#0F766E"/>
+                  <text x="74" y="270" class="t-head">고시원 (考試院)</text>
+                  <rect x="200" y="255" width="136" height="20" rx="10" fill="#115E59"/>
+                  <text x="268" y="269" text-anchor="middle" class="t-tag" fill="#CCFBF1">4원 교차추천 · 임기시차</text>
+
+                  <text x="74" y="302" class="t-body">• 전 공직자 생애주기 실적주의 관리</text>
+                  <text x="74" y="321" class="t-body">• 상원(헌법원) 후보 헌법자격 검증</text>
+                  <text x="74" y="340" class="t-body">• 정당 공천 투명성 · 인사소청 분리</text>
+                  <text x="74" y="359" class="t-body">• 오픈데이터 · 알고리즘 인사 중립화</text>
+
+                  <!-- 하위 외청 박스: 중앙선거관리위원회 -->
+                  <rect x="74" y="372" width="258" height="78" rx="9" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5 3"/>
+                  <rect x="86" y="382" width="234" height="22" rx="6" fill="#0D9488"/>
+                  <text x="203" y="397" text-anchor="middle" class="t-tag" fill="#FFFFFF">외청 : 중앙선거관리위원회 (NEC)</text>
+                  <text x="203" y="421" text-anchor="middle" class="t-mini" fill="#115E59">공정 선거 관리 · 후보 자격 게이트키퍼</text>
+                  <text x="203" y="438" text-anchor="middle" class="t-mini" fill="#115E59">인사권과 선거관리의 전문적 통합</text>
+                </g>
+
+                <!-- [노드 3] 행정원 (行政院 — 정부 형태에 따라 내부 동적 변경) -->
+                <g class="node-clickable" data-node="executive" data-layers="all exec_leg exam control judicial_cross" filter="url(#card-shadow)">
+                  <rect x="438" y="248" width="404" height="216" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2"/>
+                  <path d="M 438 260 Q 438 248 450 248 L 830 248 Q 842 248 842 260 L 842 282 L 438 282 Z" fill="#1D4ED8"/>
+                  <text x="454" y="270" class="t-head">행정원 (行政院)</text>
+                  <rect x="650" y="255" width="180" height="20" rx="10" fill="#1E40AF"/>
+                  <text id="exec-header-badge" x="740" y="269" text-anchor="middle" class="t-tag" fill="#DBEAFE">국정 집행 · 개방형 모듈</text>
+
+                  <!-- 동적 내부 컨텐츠 컨테이너 (JS에서 모드별 교체) -->
+                  <g id="exec-dynamic-content"></g>
+                </g>
+
+                <!-- [노드 4] 감찰원 (監察院) -->
+                <g class="node-clickable" data-node="control" data-layers="all control judicial_cross local" filter="url(#card-shadow)">
+                  <rect x="934" y="248" width="286" height="216" rx="12" fill="#FFF1F2" stroke="#9F1239" stroke-width="2.2"/>
+                  <path d="M 934 260 Q 934 248 946 248 L 1208 248 Q 1220 248 1220 260 L 1220 282 L 934 282 Z" fill="#9F1239"/>
+                  <text x="948" y="270" class="t-head">감찰원 (監察院)</text>
+                  <rect x="1074" y="255" width="136" height="20" rx="10" fill="#881337"/>
+                  <text x="1142" y="269" text-anchor="middle" class="t-tag" fill="#FFE4E6">4원 교차추천 · 임기시차</text>
+
+                  <!-- 핵심 특권 배지 -->
+                  <rect x="948" y="292" width="258" height="26" rx="7" fill="#BE123C"/>
+                  <text x="1077" y="309" text-anchor="middle" class="t-tag" fill="#FFFFFF">★ 예산 결산보고서 독점 작성권</text>
+
+                  <text x="948" y="338" class="t-body">• 준사법적 기소 · 직무정지 · 예산집행정지</text>
+                  <text x="948" y="358" class="t-body">• 내부 분절: 조사국 ↔ 징계/기소국 분리</text>
+                  <text x="948" y="378" class="t-body">• 종료 사건 전면 강제 공개 (밀실 차단)</text>
+                  <text x="948" y="398" class="t-body">• 사법감찰국 · 상원전담감찰국 상설</text>
+                  <rect x="948" y="414" width="258" height="36" rx="7" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1"/>
+                  <text x="1077" y="430" text-anchor="middle" class="t-mini" fill="#881337">시민 배심원단 재조사 명령권(Veto)</text>
+                  <text x="1077" y="444" text-anchor="middle" class="t-mini" fill="#881337">무혐의 종결 시 외부 검증 필수</text>
+                </g>
+
+                <!-- [노드 5] 입법원 (立法院 — 비대칭 양원제) -->
+                <g filter="url(#card-shadow)">
+                  <rect x="304" y="540" width="672" height="154" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="2.2"/>
+                  <path d="M 304 552 Q 304 540 316 540 L 964 540 Q 976 540 976 552 L 976 570 L 304 570 Z" fill="#B45309"/>
+                  <text x="320" y="560" class="t-head">입법원 (立法院) — 비대칭 양원제</text>
+                  <rect x="692" y="545" width="270" height="20" rx="10" fill="#92400E"/>
+                  <text x="827" y="559" text-anchor="middle" class="t-tag" fill="#FEF3C7">양원 임기 동일 · 선거제도 및 권한 비대칭 분리</text>
+
+                  <!-- 하원: 민의원 -->
+                  <g class="node-clickable" data-node="lower_house" data-layers="all exec_leg exam control">
+                    <rect x="318" y="578" width="308" height="104" rx="9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+                    <rect x="318" y="578" width="308" height="26" rx="9" fill="#FEF3C7"/>
+                    <rect x="318" y="594" width="308" height="10" fill="#FEF3C7"/>
+                    <text x="330" y="596" class="t-head-dark" fill="#92400E">민의원 (하원 · 치권)</text>
+                    <rect x="518" y="582" width="98" height="18" rx="9" fill="#D97706"/>
+                    <text x="567" y="594.5" text-anchor="middle" class="t-tag" fill="#FFFFFF">권역별 비례대표</text>
+                    <text x="330" y="623" class="t-body">• 일반 입법 · 국가 예산 편성권 주도</text>
+                    <text x="330" y="642" class="t-body">• 국정조사 · 고위직 실무 청문 및 추천</text>
+                    <text x="330" y="661" class="t-body">• 상원 정지적 거부권 시 재적 2/3 재의결</text>
+                  </g>
+
+                  <!-- 양원 간 합동위 연결 표시 -->
+                  <text x="640" y="635" text-anchor="middle" font-size="16" font-weight="800" fill="#B45309">⇄</text>
+
+                  <!-- 상원: 헌법원 (구 국민대회 승계) -->
+                  <g class="node-clickable" data-node="upper_house" data-layers="all exec_leg judicial_cross exam control">
+                    <rect x="654" y="578" width="308" height="104" rx="9" fill="#FEFCE8" stroke="#92400E" stroke-width="1.8"/>
+                    <rect x="654" y="578" width="308" height="26" rx="9" fill="#FDE68A"/>
+                    <rect x="654" y="594" width="308" height="10" fill="#FDE68A"/>
+                    <text x="666" y="596" class="t-head-dark" fill="#78350F">헌법원 (상원 · 구 국민대회)</text>
+                    <rect x="850" y="582" width="102" height="18" rx="9" fill="#92400E"/>
+                    <text x="901" y="594.5" text-anchor="middle" class="t-tag" fill="#FFFFFF">소선거구 · 불해산</text>
+                    <text x="666" y="623" class="t-body">• 개헌·국체 수호 (고시원 자격검증 필수)</text>
+                    <text x="666" y="642" class="t-body">• 고시·감찰·사법 수장 최종 승인 · 탄핵소추</text>
+                    <text x="666" y="661" class="t-body">• 정지적 거부권 · 헌법합치성 심사 요청</text>
+                  </g>
+                </g>
+
+                <!-- [노드 6A] 광역자치단체 A: 독립 지방 4권 -->
+                <g class="node-clickable" data-node="local" data-layers="all local exam control" filter="url(#card-shadow)">
+                  <rect x="60" y="748" width="448" height="160" rx="12" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+                  <path d="M 60 760 Q 60 748 72 748 L 496 748 Q 508 748 508 760 L 508 776 L 60 776 Z" fill="#334155"/>
+                  <text x="74" y="767" class="t-head" style="font-size: 13px;">광역자치단체 A : 독립 지방 4권 (사법 제외)</text>
+
+                  <!-- 내부 4권 그리드 -->
+                  <rect x="74" y="786" width="198" height="52" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+                  <text x="173" y="805" text-anchor="middle" class="t-body-bold" fill="#0F766E">지방고시원 (+시도선관위)</text>
+                  <text x="173" y="824" text-anchor="middle" class="t-mini">법정비율 자동예산 · 실적인사</text>
+
+                  <rect x="296" y="786" width="198" height="52" rx="7" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+                  <text x="395" y="805" text-anchor="middle" class="t-body-bold" fill="#9F1239">지방감찰원 (결산 독점)</text>
+                  <text x="395" y="824" text-anchor="middle" class="t-mini">법정비율 자동예산 · 의회감사지원</text>
+
+                  <rect x="74" y="848" width="198" height="50" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+                  <text x="173" y="867" text-anchor="middle" class="t-body-bold" fill="#92400E">지방의회 (예산 편성권)</text>
+                  <text x="173" y="885" text-anchor="middle" class="t-mini">의회 전용 고시트랙 · 조례 제정</text>
+
+                  <rect x="296" y="848" width="198" height="50" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+                  <text x="395" y="867" text-anchor="middle" class="t-body-bold" fill="#1E40AF">지방행정부 (단체장)</text>
+                  <text x="395" y="885" text-anchor="middle" class="t-mini">정책 집행 · 예산안 거부권</text>
+
+                  <!-- 내부 상호 견제 기호 -->
+                  <text x="284" y="816" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">⇄</text>
+                  <text x="284" y="877" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">⇄</text>
+                  <text x="173" y="846" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">⇅</text>
+                  <text x="395" y="846" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">⇅</text>
+                </g>
+
+                <!-- [노드 6B] 광역자치단체 B: 독립 지방 4권 -->
+                <g class="node-clickable" data-node="local" data-layers="all local exam control" filter="url(#card-shadow)">
+                  <rect x="772" y="748" width="448" height="160" rx="12" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+                  <path d="M 772 760 Q 772 748 784 748 L 1208 748 Q 1220 748 1220 760 L 1220 776 L 772 776 Z" fill="#334155"/>
+                  <text x="786" y="767" class="t-head" style="font-size: 13px;">광역자치단체 B : 독립 지방 4권 (사법 제외)</text>
+
+                  <!-- 내부 4권 그리드 -->
+                  <rect x="786" y="786" width="198" height="52" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+                  <text x="885" y="805" text-anchor="middle" class="t-body-bold" fill="#0F766E">지방고시원 (+시도선관위)</text>
+                  <text x="885" y="824" text-anchor="middle" class="t-mini">법정비율 자동예산 · 실적인사</text>
+
+                  <rect x="1008" y="786" width="198" height="52" rx="7" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+                  <text x="1107" y="805" text-anchor="middle" class="t-body-bold" fill="#9F1239">지방감찰원 (결산 독점)</text>
+                  <text x="1107" y="824" text-anchor="middle" class="t-mini">법정비율 자동예산 · 의회감사지원</text>
+
+                  <rect x="786" y="848" width="198" height="50" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+                  <text x="885" y="867" text-anchor="middle" class="t-body-bold" fill="#92400E">지방의회 (예산 편성권)</text>
+                  <text x="885" y="885" text-anchor="middle" class="t-mini">의회 전용 고시트랙 · 조례 제정</text>
+
+                  <rect x="1008" y="848" width="198" height="50" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+                  <text x="1107" y="867" text-anchor="middle" class="t-body-bold" fill="#1E40AF">지방행정부 (단체장)</text>
+                  <text x="1107" y="885" text-anchor="middle" class="t-mini">정책 집행 · 예산안 거부권</text>
+
+                  <!-- 내부 상호 견제 기호 -->
+                  <text x="996" y="816" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">⇄</text>
+                  <text x="996" y="877" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">⇄</text>
+                  <text x="885" y="846" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">⇅</text>
+                  <text x="1107" y="846" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">⇅</text>
+                </g>
+
+                <!-- [노드 7] 최하단 전체 국민 (主權者 · 제6의 권력) -->
+                <g class="node-clickable" data-node="sovereign" data-layers="all exec_leg exam control judicial_cross local" filter="url(#card-shadow)">
+                  <rect x="60" y="970" width="1160" height="82" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+                  <text x="640" y="998" text-anchor="middle" class="t-sov-title">
+                    전 체 국 민  (主權者 · 제6의 권력 — 최후의 안전장치)
+                  </text>
+                  <!-- 4대 직접 통제권 카드 -->
+                  <rect x="80" y="1010" width="268" height="30" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+                  <text id="sov-pill-1" x="214" y="1029" text-anchor="middle" class="t-sov-item">① 직접 선거 (양원 · 지방의회 · 원수)</text>
+
+                  <rect x="364" y="1010" width="268" height="30" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+                  <text x="498" y="1029" text-anchor="middle" class="t-sov-item">② 개헌·정책 국민투표 (창제 · 복결)</text>
+
+                  <rect x="648" y="1010" width="268" height="30" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+                  <text x="782" y="1029" text-anchor="middle" class="t-sov-item">③ 고시·감찰원장/선출직 직접 소환권</text>
+
+                  <rect x="932" y="1010" width="268" height="30" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+                  <text x="1066" y="1029" text-anchor="middle" class="t-sov-item">④ 시민 감찰·예산 배심원 &amp; 정보공개</text>
+                </g>
+
+                <!-- 선택된 노드 하이라이트 테두리 (JS에서 좌표 동기화) -->
+                <rect id="active-ring" x="434" y="244" width="412" height="224" rx="15" class="active-node-outline"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 우측: 기관 상세 인스펙터 패널 -->
+      <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden lg:sticky lg:top-[132px]">
+        <!-- 빠른 기관 선택 탭 -->
+        <div class="p-3 bg-slate-50 border-b border-slate-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">기관 빠른 선택 (인스펙터)</div>
+          <div class="grid grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-1.5" id="inspector-quick-nav">
+            <button type="button" data-select-node="executive" class="quick-node-btn px-2 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">행정원</button>
+            <button type="button" data-select-node="examination" class="quick-node-btn px-2 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">고시원</button>
+            <button type="button" data-select-node="control" class="quick-node-btn px-2 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">감찰원</button>
+            <button type="button" data-select-node="judiciary" class="quick-node-btn px-2 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">사법원</button>
+            <button type="button" data-select-node="lower_house" class="quick-node-btn px-2 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">민의원</button>
+            <button type="button" data-select-node="upper_house" class="quick-node-btn px-2 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">헌법원</button>
+            <button type="button" data-select-node="local" class="quick-node-btn px-2 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">지방 4권</button>
+            <button type="button" data-select-node="sovereign" class="quick-node-btn px-2 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">전체 국민</button>
+          </div>
+        </div>
+
+        <!-- 인스펙터 본문 -->
+        <div id="inspector-body" class="p-4 sm:p-5 space-y-4 overflow-y-auto max-h-[720px]">
+          <!-- JS로 동적 렌더링 -->
+        </div>
+      </aside>
+    </div>
+
+    <!-- 하단: 정부 형태별 오권분립 적용 비교표 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+            정부 형태별 수정 오권분립 적용 비교표
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            보편적 권력분립으로서 대통령제·의원내각제·이원정부제 어느 체제에 결합하더라도 고시원(인사·선거)과 감찰원(감사·결산)이 어떻게 정파적 중립과 견제를 유지하는지 비교합니다.
+          </p>
+        </div>
+        <span class="text-xs text-slate-400">열 헤더 클릭 시 해당 모드로 전환됩니다</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase tracking-wider bg-slate-50">
+              <th class="py-3 px-4 font-bold text-slate-600 w-[16%]">비교 항목</th>
+              <th data-switch-mode="presidential" class="comp-col-head py-3 px-4 font-bold text-blue-800 cursor-pointer hover:bg-blue-50 transition w-[28%]">
+                <div class="flex items-center justify-between">
+                  <span>대통령제 (Presidential)</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">적용</span>
+                </div>
+              </th>
+              <th data-switch-mode="parliamentary" class="comp-col-head py-3 px-4 font-bold text-emerald-800 cursor-pointer hover:bg-emerald-50 transition w-[28%]">
+                <div class="flex items-center justify-between">
+                  <span>의원내각제 (Parliamentary)</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">적용</span>
+                </div>
+              </th>
+              <th data-switch-mode="semi" class="comp-col-head py-3 px-4 font-bold text-indigo-800 cursor-pointer hover:bg-indigo-50 transition w-[28%]">
+                <div class="flex items-center justify-between">
+                  <span>이원정부제 (Semi-Presidential)</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">적용</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-xs sm:text-[13px] leading-relaxed text-slate-700">
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/40">국가원수 및<br/>행정수반 구성</td>
+              <td class="py-3.5 px-4" data-col-mode="presidential">
+                국민이 직접 선출한 <strong>대통령</strong>이 국가원수와 행정원장을 겸임. 강력한 집행 정당성을 가지나 임기 고정.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="parliamentary">
+                <strong>상징적 국가원수</strong>(입헌군주 또는 헌법원/의회 선출 대통령)와 민의원 다수당이 선출하는 <strong>행정원장(총리)</strong>을 엄격히 분리.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="semi">
+                국민 직선 <strong>대통령</strong>(외교·안보·국가 조정)과 대통령 지명·민의원 신임의 <strong>행정원장(총리)</strong>(내정 총괄)으로 이원화.
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/40">입법원-행정원<br/>상호 견제 기제</td>
+              <td class="py-3.5 px-4" data-col-mode="presidential">
+                대통령의 <strong>법률안·예산안 거부권</strong> ↔ 입법원의 <strong>2/3 재의결</strong> 및 국정조사. <strong>의회 해산권 및 불신임권 없음</strong>.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="parliamentary">
+                민의원의 <strong>내각 불신임권</strong> ↔ 행정원장의 <strong>민의원 해산권</strong>. 단, 상원(헌법원)은 국체 연속성을 위해 <strong>불해산 원칙</strong> 적용.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="semi">
+                민의원의 <strong>총리 불신임권</strong> ↔ 대통령의 <strong>민의원 해산권</strong>. 동거정부 시 민의원 다수당 총리가 내정을 주도(헌법원은 불해산).
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/40">고시원(인사·선관위)<br/>중립 작동 원리</td>
+              <td class="py-3.5 px-4" data-col-mode="presidential">
+                대통령의 <strong>엽관주의·낙하산 인사</strong>를 원천 봉쇄. 중앙선관위 외청이 대선과 양원 선거를 공정 관리하며 4원 교차추천으로 대통령의 고시원 장악 차단.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="parliamentary">
+                여당이 입법·행정을 동시 장악하는 <strong>다수당 관료 사유화</strong>를 차단. 정권 교체·조기 총선 시에도 직업공무원 실적주의와 선거 공정성을 흔들림 없이 수호.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="semi">
+                대통령과 총리가 소속 정당이 다른 <strong>동거정부</strong>에서도 부처 인사가 정쟁화되지 않도록 고시원이 객관적 실적·알고리즘 기준으로 공직 인사 중립 유지.
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/40">감찰원(감사·결산)<br/>통제 작동 원리</td>
+              <td class="py-3.5 px-4" data-col-mode="presidential">
+                제왕적 대통령의 <strong>예산 전용 및 권력형 비리</strong>를 실시간 예산집행정지·준사법 기소권으로 제어. 의회와 대통령 모두의 결산을 독점 작성하여 투명화.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="parliamentary">
+                내각과 여당이 한 몸인 구조에서 발생하는 <strong>'셀프 감사·셀프 결산'</strong>을 깨뜨림. 야당의 감찰 요청과 감찰원의 결산 독점권이 다수당 독주를 실질 견제.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="semi">
+                대통령 외교·안보 특수활동비와 총리 내정 예산을 <strong>성역 없이 이중 감시</strong>. 이원 권력 간 책임 떠넘기기 시 객관적 감사 보고서와 종료사건 전면 공개로 진실 규명.
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-3.5 px-4 font-bold text-slate-900 bg-slate-50/40">헌법원(상원)·사법원<br/>최종 조정 기능</td>
+              <td class="py-3.5 px-4" data-col-mode="presidential">
+                대통령과 민의원 충돌 시 <strong>헌법원</strong>이 고위직 임명 승인·탄핵소추로 균형 유지, 법적 충돌은 <strong>사법원</strong> 권한쟁의 심판으로 종결.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="parliamentary">
+                민의원 해산·총선 기간에도 <strong>불해산 헌법원</strong>과 시차 임기 <strong>고시·감찰·사법원</strong>이 국가 연속성과 헌법 수호 기능을 중단 없이 유지.
+              </td>
+              <td class="py-3.5 px-4" data-col-mode="semi">
+                대통령과 총리 간 권한 경계 분쟁 발생 시 <strong>사법원</strong>이 헌법적 권한쟁의를 판결하고, <strong>헌법원</strong>이 개헌·고위직 승인을 통해 국체 안정성 담보.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="mt-6 border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
+    보편적 수정 오권분립 헌법 구조 청사진 · 대만 원조 오권분립의 구조적 병목(국민대회 비대화·독립 2권 무력화·중앙집권)을 극복한 범용 민주 거버넌스 설계도
+  </footer>
+
+  <!-- 커스텀 토스트 컨테이너 (alert 미사용) -->
+  <div id="toast-root" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 보편적 수정 오권분립 헌법 구조 청사진 인터랙티브 컨트롤러
+     * =========================================================================
+     */
+
+    // 1. 상태 관리
+    const state = {
+      mode: 'universal',     // 'universal' | 'presidential' | 'parliamentary' | 'semi'
+      layer: 'all',          // 'all' | 'exam' | 'control' | 'exec_leg' | 'judicial_cross' | 'local'
+      selectedNode: 'executive'
+    };
+
+    // 2. 정부 형태별 메타데이터 및 SVG 동적 콘텐츠 정의
+    const MODE_CONFIG = {
+      universal: {
+        name: '보편형 (개방형 표준)',
+        badgeClass: 'bg-blue-100 text-blue-800',
+        subtitle: '적용 정부 형태: 보편형 (개방형 표준 — 대통령제 · 의원내각제 · 이원정부제 호환)',
+        desc: '행정원 상단 모듈 슬롯을 통해 대통령제·의원내각제·이원정부제 모두를 수용하는 범용 권력분립 인터페이스',
+        execBadge: '국정 집행 · 개방형 모듈',
+        edgeLowerToExec: '예산 편성 · 입법 통제',
+        edgeExecToLower: '법률/예산 협의 · 집행',
+        edgeUpperToExec: '수장 임명승인 · 탄핵소추',
+        edgeExecToUpper: '헌법원 불해산 보장',
+        sovPill1: '① 직접 선거 (양원 · 지방의회 · 원수)',
+        showDirectPresident: false,
+        directPresidentLabel: '',
+        execInnerSVG: `
+          <rect x="452" y="294" width="376" height="90" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <rect x="506" y="302" width="268" height="22" rx="11" fill="#DBEAFE"/>
+          <text x="640" y="317" text-anchor="middle" class="t-tag" fill="#1E40AF">〈 국가원수 · 행정수반 개방형 모듈 슬롯 〉</text>
+          <text x="640" y="344" text-anchor="middle" class="t-body-bold" fill="#0F172A">대통령제 · 의원내각제 · 이원정부제 모두 호환</text>
+          <text x="640" y="366" text-anchor="middle" class="t-mini" fill="#475569">※ 정부 형태 전환과 무관하게 고시·감찰 독립성 불변</text>
+          <rect x="452" y="394" width="376" height="58" rx="8" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+          <text x="640" y="418" text-anchor="middle" class="t-body-bold" fill="#1E3A8A">중앙 행정부처 (국가 정책 집행 · 법령 시행)</text>
+          <text x="640" y="438" text-anchor="middle" class="t-mini" fill="#1E40AF">고시원 실적주의 인사 적용 · 지방자치 직할 명령권 없음</text>
+        `
+      },
+      presidential: {
+        name: '대통령제 (Presidential)',
+        badgeClass: 'bg-sky-100 text-sky-900',
+        subtitle: '적용 정부 형태: 대통령제 — 국민 직선 대통령(국가원수 겸 행정원장) · 의회 해산권 없음',
+        desc: '국민이 직접 선출한 대통령이 국정을 총괄하며 거부권과 2/3 재의결로 입법원과 엄격히 분리·견제',
+        execBadge: '대통령제 · 엄격한 권력분립',
+        edgeLowerToExec: '예산 편성 · 2/3 재의결',
+        edgeExecToLower: '법률/예산 거부권 (해산無)',
+        edgeUpperToExec: '수장 임명승인 · 탄핵소추',
+        edgeExecToUpper: '헌법원 불해산 보장',
+        sovPill1: '① 직접 선거 (대통령 · 양원 · 지방)',
+        showDirectPresident: true,
+        directPresidentLabel: '국민 직선 (대통령 선출)',
+        execInnerSVG: `
+          <rect x="452" y="294" width="376" height="90" rx="9" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+          <rect x="462" y="302" width="356" height="24" rx="6" fill="#1D4ED8"/>
+          <text x="640" y="318" text-anchor="middle" class="t-tag" fill="#FFFFFF">대통령 (국가원수 겸 행정원장 · 국민 직선)</text>
+          <text x="640" y="346" text-anchor="middle" class="t-body-bold" fill="#0F172A">국정 총괄 · 법률안/예산안 거부권 보유</text>
+          <text x="640" y="368" text-anchor="middle" class="t-mini" fill="#B91C1C">※ 입법원 해산권 없음 · 고시/감찰 인사 개입 원천 차단</text>
+          <rect x="452" y="394" width="376" height="58" rx="8" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+          <text x="640" y="418" text-anchor="middle" class="t-body-bold" fill="#1E3A8A">각 행정부처 (대통령 지휘 · 직업공무원 중립)</text>
+          <text x="640" y="438" text-anchor="middle" class="t-mini" fill="#1E40AF">낙하산 인사 차단(고시원) · 실시간 예산감찰(감찰원)</text>
+        `
+      },
+      parliamentary: {
+        name: '의원내각제 (Parliamentary)',
+        badgeClass: 'bg-emerald-100 text-emerald-900',
+        subtitle: '적용 정부 형태: 의원내각제 — 상징적 국가원수 + 민의원 다수당 총리 · 헌법원 불해산 원칙',
+        desc: '상징적 국가원수와 실질 행정원장(총리)을 분리하고 민의원 불신임권과 해산권으로 균형 유지(상원 불해산)',
+        execBadge: '의원내각제 · 원수/총리 분리',
+        edgeLowerToExec: '총리 선출 · 내각 불신임권',
+        edgeExecToLower: '민의원 해산권 (상원 불가)',
+        edgeUpperToExec: '수장 승인 · 원수 선출 참여',
+        edgeExecToUpper: '헌법원 불해산 원칙 명시',
+        sovPill1: '① 직접 선거 (양원 · 지방의회)',
+        showDirectPresident: false,
+        directPresidentLabel: '',
+        execInnerSVG: `
+          <rect x="452" y="294" width="176" height="90" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+          <rect x="452" y="294" width="176" height="23" rx="8" fill="#475569"/>
+          <rect x="452" y="308" width="176" height="9" fill="#475569"/>
+          <text x="540" y="310" text-anchor="middle" class="t-tag" fill="#FFFFFF">상징적 국가원수</text>
+          <text x="540" y="336" text-anchor="middle" class="t-mini" fill="#1E293B">입헌군주 또는</text>
+          <text x="540" y="352" text-anchor="middle" class="t-mini" fill="#1E293B">헌법원·의회 선출 대통령</text>
+          <text x="540" y="372" text-anchor="middle" class="t-mini" fill="#475569">의전 · 형식적 임명</text>
+
+          <rect x="640" y="294" width="188" height="90" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+          <rect x="640" y="294" width="188" height="23" rx="8" fill="#1D4ED8"/>
+          <rect x="640" y="308" width="188" height="9" fill="#1D4ED8"/>
+          <text x="734" y="310" text-anchor="middle" class="t-tag" fill="#FFFFFF">행정원장 (총리 · 실권)</text>
+          <text x="734" y="336" text-anchor="middle" class="t-body-bold" fill="#0F172A">민의원 다수당 선출</text>
+          <text x="734" y="354" text-anchor="middle" class="t-mini" fill="#1E40AF">민의원 해산권 보유</text>
+          <text x="734" y="372" text-anchor="middle" class="t-mini" fill="#B91C1C">(헌법원 불해산 원칙)</text>
+
+          <rect x="452" y="394" width="376" height="58" rx="8" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+          <text x="640" y="418" text-anchor="middle" class="t-body-bold" fill="#1E3A8A">내각 및 중앙 행정부처 (민의원에 연대책임)</text>
+          <text x="640" y="438" text-anchor="middle" class="t-mini" fill="#1E40AF">다수당의 관료 사유화·셀프 감사를 고시·감찰원이 차단</text>
+        `
+      },
+      semi: {
+        name: '이원정부제 (Semi-Presidential)',
+        badgeClass: 'bg-indigo-100 text-indigo-900',
+        subtitle: '적용 정부 형태: 이원정부제 — 직선 대통령(외교·안보·조정) + 민의원 신임 총리(내정)',
+        desc: '직선 대통령이 외교·안보와 국가 조정을 맡고, 민의원 신임을 받는 총리가 내정을 총괄(동거정부 수용)',
+        execBadge: '이원정부제 · 권한 이원 배분',
+        edgeLowerToExec: '총리 신임/불신임 · 예산',
+        edgeExecToLower: '대통령 해산권 · 총리지명',
+        edgeUpperToExec: '수장 임명승인 · 탄핵소추',
+        edgeExecToUpper: '헌법원 불해산 원칙 명시',
+        sovPill1: '① 직접 선거 (대통령 · 양원 · 지방)',
+        showDirectPresident: true,
+        directPresidentLabel: '국민 직선 (대통령 선출)',
+        execInnerSVG: `
+          <rect x="452" y="294" width="182" height="90" rx="8" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+          <rect x="452" y="294" width="182" height="23" rx="8" fill="#312E81"/>
+          <rect x="452" y="308" width="182" height="9" fill="#312E81"/>
+          <text x="543" y="310" text-anchor="middle" class="t-tag" fill="#FFFFFF">대통령 (국민 직선)</text>
+          <text x="543" y="336" text-anchor="middle" class="t-body-bold" fill="#1E1B4B">국가원수 · 외교/안보</text>
+          <text x="543" y="354" text-anchor="middle" class="t-mini" fill="#3730A3">총리 지명 · 오권 조정</text>
+          <text x="543" y="372" text-anchor="middle" class="t-mini" fill="#3730A3">민의원 해산권 (상원 불가)</text>
+
+          <rect x="646" y="294" width="182" height="90" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+          <rect x="646" y="294" width="182" height="23" rx="8" fill="#1D4ED8"/>
+          <rect x="646" y="308" width="182" height="9" fill="#1D4ED8"/>
+          <text x="737" y="310" text-anchor="middle" class="t-tag" fill="#FFFFFF">행정원장 (총리 · 내정)</text>
+          <text x="737" y="336" text-anchor="middle" class="t-body-bold" fill="#0F172A">내정 총괄 · 민의원 신임</text>
+          <text x="737" y="354" text-anchor="middle" class="t-mini" fill="#1E40AF">동거정부 시 다수당 주도</text>
+          <text x="737" y="372" text-anchor="middle" class="t-mini" fill="#1E40AF">대통령과 상호 부서/견제</text>
+
+          <rect x="452" y="394" width="376" height="58" rx="8" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+          <text x="640" y="418" text-anchor="middle" class="t-body-bold" fill="#1E3A8A">중앙 행정부처 (대통령·총리 이원 지휘)</text>
+          <text x="640" y="438" text-anchor="middle" class="t-mini" fill="#1E40AF">동거정부 정쟁 속에서도 고시·감찰원이 행정 연속성 보장</text>
+        `
+      }
+    };
+
+    // 3. 노드별 선택 테두리 좌표 매핑
+    const NODE_RINGS = {
+      judiciary:   { x: 425, y: 87,  w: 430, h: 96,  rx: 15 },
+      examination: { x: 55,  y: 243, w: 296, h: 226, rx: 15 },
+      executive:   { x: 433, y: 243, w: 414, h: 226, rx: 15 },
+      control:     { x: 929, y: 243, w: 296, h: 226, rx: 15 },
+      lower_house: { x: 314, y: 574, w: 316, h: 112, rx: 12 },
+      upper_house: { x: 650, y: 574, w: 316, h: 112, rx: 12 },
+      local:       { x: 54,  y: 742, w: 1172, h: 172, rx: 15 },
+      sovereign:   { x: 55,  y: 965, w: 1170, h: 92, rx: 15 }
+    };
+
+    // 4. 기관별 상세 인스펙터 데이터베이스
+    function getInspectorData(nodeKey, mode) {
+      const modeExecNotes = {
+        universal: '개방형 모듈 설계로 대통령제·의원내각제·이원정부제 어느 체제를 채택하든 나머지 4개 권력과의 견제 인터페이스가 동일하게 작동합니다.',
+        presidential: '국민 직선 대통령이 국가원수이자 행정원장을 겸임합니다. 거부권을 행사할 수 있으나 의회 해산권이 없어 입법원과 엄격히 분리됩니다.',
+        parliamentary: '상징적 국가원수(군주 또는 선출 대통령)와 민의원 다수당이 선출한 총리를 분리합니다. 민의원 해산권이 있으나 상원(헌법원)은 불해산 원칙으로 보호됩니다.',
+        semi: '국민 직선 대통령이 외교·안보와 조정을 맡고, 민의원 신임을 받는 총리가 내정을 총괄합니다. 동거정부 상황에서도 고시·감찰원이 행정 중립을 수호합니다.'
+      };
+
+      const data = {
+        judiciary: {
+          title: '사법원 (司法院)',
+          subtitle: '법치주의 최후의 보루 · 오권 권한쟁의 심판자',
+          color: 'indigo',
+          powers: [
+            '민·형사 및 행정 사건의 최종 재판권 및 위헌법률 심사권 보유',
+            '입법·행정·고시·감찰 간 발생하는 오권 권한쟁의 심판 전담',
+            '고시원의 인사 결정에 대한 공무원 인사소청 소송 및 감찰원의 위법 감찰 처분 심사',
+            '구(舊) 국민대회의 정치적 판단 대신 헌법과 법리에 따른 최종 갈등 조정'
+          ],
+          composition: [
+            '대법관 및 헌법재판관은 4원 교차추천과 입법원(민의원 청문 · 헌법원 최종 승인)을 거쳐 임명',
+            '임기 시차제(교차 임기)를 적용해 특정 정권의 사법부 장악 차단',
+            '법관 선발 시험 및 법원 일반 행정직 인사는 고시원으로 이관하여 사법 관료주의 해체'
+          ],
+          checksExercised: [
+            '행정원: 위헌 명령·처분 취소 및 행정소송 판결',
+            '입법원: 헌법원 요청에 따른 법률안 헌법합치성 심사 및 위헌 결정',
+            '고시원·감찰원: 인사소청·위법감찰·징벌적 변상 최종 판결로 "셀프 심판" 차단'
+          ],
+          checksReceived: [
+            '고시원: 법관 임용 자격 기준과 법원 행정직 인사권 분리 관리(사법행정권 박탈)',
+            '감찰원: 상설 「사법감찰국」이 재판 지연, 배당 조작, 전관예우, 사법농단 비리 감시',
+            '입법원: 헌법원의 법관 탄핵소추권 및 법률에 의한 사법 조직 규율'
+          ]
+        },
+        examination: {
+          title: '고시원 (考試院) + 중앙선관위',
+          subtitle: '국가 인적 자원의 게이트키퍼 · 공정 선거 관리자',
+          color: 'teal',
+          powers: [
+            '행정·입법·사법·감찰 전 영역 정규 공무원의 채용·승진·전보·퇴직 후 재취업까지 생애주기 전권 관리',
+            '외청 「중앙선거관리위원회(NEC)」를 통합 운영하여 선거 관리와 후보자 자격 검증 일원화',
+            '상원(헌법원) 후보자의 헌법 소양·공직 윤리 자격시험 및 하원 정당 비례공천 투명성 검증',
+            '오픈데이터 및 공개 알고리즘 기반 인사 배치로 주관적 줄 세우기·엽관주의 원천 봉쇄'
+          ],
+          composition: [
+            '고시위원회: 입법·행정·사법·감찰 4개 권력이 동수로 추천하는 「4원 교차추천제」',
+            '위원 임기 시차제(예: 6년 임기, 2년마다 부분 교체)로 단일 정권의 과반 장악 차단',
+            '고시원장: 추천위 선정 → 감찰원 도덕성 사전 검증 → 민의원 청문 → 헌법원 2/3 가중다수 승인'
+          ],
+          checksExercised: [
+            '행정원·사법원: 정치적 낙하산·측근 보은 인사 차단 및 실적주의 수호',
+            '감찰원: 감찰관 채용·승진·역량 평가를 독점 관리(상호 인질 구조)',
+            '입법원: 국회 사무처·보좌진 중립 선발 및 상원 후보 헌법자격 필터링'
+          ],
+          checksReceived: [
+            '감찰원: 고시원 내부 인사 비리·채용 조작은 오직 감찰원만 전담 수사',
+            '사법원: 고시원 결정에 불복한 인사소청은 내부 처리 금지, 일반 법원(사법원)으로 직행',
+            '입법원·국민: 독립예산항 범위 내 예산 심의, 오픈데이터 시민 검증 및 원장 국민 직접소환권'
+          ]
+        },
+        executive: {
+          title: '행정원 (行政院)',
+          subtitle: '국가 정책 집행 · 보편적 정부 형태 가변 모듈',
+          color: 'blue',
+          modeNote: modeExecNotes[mode],
+          powers: [
+            '법률 집행, 외교·국방·치안 및 국가 정책의 실질적 운영 총괄',
+            '입법원이 편성·의결한 예산의 집행 및 정부 형태에 따른 법률/예산안 거부권 또는 협의권',
+            '고시위원회·감찰위원회 위원 1/4 교차추천권 및 수장에 대한 형식적 임명장 수여',
+            '감찰원 운영 예산의 영수증 대조 등 재무 회계 측면의 상호 점검'
+          ],
+          composition: [
+            '정부 형태 슬롯(대통령제 / 의원내각제 / 이원정부제)에 따라 국가원수와 행정수반 선출 방식이 유연하게 적용',
+            '하위 중앙 행정부처의 모든 정규 공무원은 고시원의 실적주의 원칙에 따라 배치되어 정권 교체 시에도 행정 연속성 유지',
+            '지방자치단체에 대한 수직 직할 명령선 완전 절단(중앙-지방 수평 분권)'
+          ],
+          checksExercised: [
+            '입법원: 모드에 따른 법률·예산 거부권(대통령제) 또는 민의원 해산권(내각제·이원정부제, 단 헌법원 불해산)',
+            '고시원·감찰원: 위원 1/4 교차추천 참여 및 재무 집행 대조',
+            '사법원: 대법관·재판관 교차추천 참여 및 법령 집행 지원'
+          ],
+          checksReceived: [
+            '입법원: 민의원의 예산 편성권·입법 통제·국정조사 및 헌법원의 탄핵소추',
+            '고시원: 공무원 인사권 완전 분리로 행정 수반의 관료 사유화 차단',
+            '감찰원: 실시간 회계 모니터링, 비리 사업 예산집행정지 명령, 준사법적 기소·직무정지'
+          ]
+        },
+        control: {
+          title: '감찰원 (監察院)',
+          subtitle: '권력 부패 도려내는 메스 · 예산 결산보고서 독점 작성',
+          color: 'crimson',
+          powers: [
+            '단순 조사를 넘어 준사법적 기소권, 직무 정지 명령권, 비리 사업 실시간 예산집행정지권 보유',
+            '중앙 및 지방 예산의 「결산보고서 독점 작성권」으로 입법부·행정부의 셀프 채점 원천 차단',
+            '사법부 비리 전담 「사법감찰국」 및 상원 비위 전담 「상원전담감찰국」 상설 운영',
+            '지방감찰원이 지역 압력을 받을 경우 즉시 사건을 이첩받는 중앙 비상 핫라인 가동'
+          ],
+          composition: [
+            '감찰위원회: 입법·행정·사법·고시 4개 권력이 동수로 추천하는 「4원 교차추천」 + 「교차 임기제」',
+            '감찰원장: 추천위 선정 → 고시원 공직 역량 검증 → 민의원 청문 → 헌법원 2/3 가중다수 승인',
+            '퇴임 후 10년간 정치활동 및 고위 공직 취임 금지로 감찰권의 정치적 거래 봉쇄'
+          ],
+          checksExercised: [
+            '행정원: 직무 감찰, 예산집행정지, 고위 관료 비리 기소',
+            '입법원: 예산 결산보고서 독점 작성, 정치자금·입법 로비 감찰 및 사법원 직송',
+            '고시원·사법원: 고시원 인사 비리 전담 수사 및 사법농단·전관예우 감찰'
+          ],
+          checksReceived: [
+            '내부 분절: 「조사국」과 「징계·기소국」을 엄격히 분리하여 표적 수사 방지',
+            '투명성 강제: 국가 기밀 외 종료된 모든 감찰 기록의 전면 대중 공개 의무화',
+            '고시원·사법원·시민: 고시원이 감찰관 인사 관리 및 특별감찰관 파견, 사법원 재판 통제, 시민 배심원단 무혐의 재조사 명령권(Veto) 및 원장 국민 직접소환권'
+          ]
+        },
+        lower_house: {
+          title: '입법원 · 민의원 (하원)',
+          subtitle: '치권(治權)과 동적 민의의 엔진 · 권역별 비례대표제',
+          color: 'amber',
+          modeNote: mode === 'parliamentary'
+            ? '의원내각제 모드: 민의원 다수당이 행정원장(총리)을 선출하며 내각 불신임권을 가집니다. 반대로 행정원장의 민의원 해산 대상이 됩니다.'
+            : mode === 'semi'
+              ? '이원정부제 모드: 총리에 대한 신임·불신임권을 행사하며, 대통령과 다수당이 다를 경우 동거정부 내정을 주도합니다.'
+              : mode === 'presidential'
+                ? '대통령제 모드: 해산 위험 없이 독립적으로 예산 편성과 입법을 주도하며, 대통령 거부권에 대해 재적 2/3로 재의결할 수 있습니다.'
+                : '보편형 모드: 정책·정당 중심의 동적 입법과 국가 예산 편성을 주도하며, 상원(헌법원)과 비대칭적으로 권한을 분점합니다.',
+          powers: [
+            '일반 법률안 제안·의결 주도 및 국가 예산 편성권 행사',
+            '행정부 국정운영 전반에 대한 국정조사권 보유',
+            '고시·감찰·사법 수장 후보자 발굴 및 실무 역량 청문회 주도',
+            '헌법원(상원)이 정지적 거부권을 행사한 법률안에 대해 재적 2/3 찬성으로 재의결'
+          ],
+          composition: [
+            '권역별 비례대표제로 선출되어 다양한 사회적 갈등과 정책 대안을 정당 중심으로 폭넓게 수용',
+            '상원(헌법원)과 임기를 동일하게 맞추되 선출 방식을 완전히 이질화하여 역할 분리',
+            '국회 사무처 및 보좌진 인사는 고시원이 중립 선발하여 의원의 친인척 사유화 차단'
+          ],
+          checksExercised: [
+            '행정원: 예산 편성권, 일반 입법, 국정조사 (내각/이원제에서는 총리 선출·불신임권)',
+            '헌법원(상원): 실무 예산 통제 및 2/3 재의결로 상원의 과도한 보수화·입법 지연 방지',
+            '고시·감찰원: 위원 교차추천 참여 및 수장 실무 청문회'
+          ],
+          checksReceived: [
+            '헌법원(상원): 정지적 거부권 및 사법원에 대한 헌법합치성 심사 요청권',
+            '고시원(선관위): 정당 비례대표 공천 과정의 투명성 심사 및 금권 공천 차단',
+            '감찰원: 예산 결산보고서 독점 작성(선심성 예산 통제) 및 입법활동비·정치자금 실시간 감찰'
+          ]
+        },
+        upper_house: {
+          title: '입법원 · 헌법원 (상원)',
+          subtitle: '구(舊) 국민대회의 현대적 승계 · 국체와 헌법의 수호자',
+          color: 'amber',
+          powers: [
+            '헌법 개정안 최종 의결 및 국체(國體)·영토에 관한 중대 결정권(구 국민대회 기능 흡수)',
+            '고시원장·감찰원장·대법관 등 핵심 독립 기관 수장에 대한 최종 임명 승인권(2/3 가중다수)',
+            '하원 통과 법률안에 대한 정지적 거부권 및 사법원 헌법합치성 심사 직접 요청권',
+            '행정부·고시원·감찰원·사법원 고위 공직자에 대한 탄핵 소추권'
+          ],
+          composition: [
+            '소선거구제로 선출되어 정당 바람보다 후보 개인의 인품·헌법적 소양·지역 권위를 중시',
+            '고시원이 시행하는 「헌법 및 공직윤리 자격검증」 통과자만 후보 등록 허용(질적 격상)',
+            '어떠한 정부 형태에서도 행정부가 해산할 수 없는 「불해산 원칙」으로 국체 영속성 수호'
+          ],
+          checksExercised: [
+            '민의원(하원): 포퓰리즘 입법에 대한 정지적 거부권 및 헌법합치성 심사 요청',
+            '오권 수뇌부 전체: 최종 임명 승인권과 탄핵 소추권으로 정권(主權)의 방향성 통제',
+            '행정원: 해산 불가 지위를 바탕으로 비상·총선 공백기에도 국가 중심 유지'
+          ],
+          checksReceived: [
+            '고시원: 출마 단계의 엄격한 헌법자격 심사 및 겸직·이해충돌 금지 규정 적용',
+            '감찰원: 상설 「상원전담감찰국」이 지역구 금권선거·토호 결탁·외풍 개입 집중 감시',
+            '민의원·사법원: 예산 편성권은 민의원에 귀속(실무 돈줄 분리) 및 권한쟁의 시 사법원 최종 심판'
+          ]
+        },
+        local: {
+          title: '광역 지방자치 독립 4권',
+          subtitle: '행정부 직할 명령선 절단 · 광역 간 수평 교차감찰',
+          color: 'slate',
+          powers: [
+            '지방의회: 지역 예산 편성권 확보 및 지방고시원이 별도 선발한 의회 전용 공무원 트랙으로 행정부 실질 견제',
+            '지방행정부(단체장): 의회 승인 정책의 전문 집행 및 과도한 선심성 예산에 대한 예산안 거부권 행사',
+            '지방고시원(+시도선관위): 지역 특화 직렬 채용, 지방선거 관리, 지방세 법정비율 자동배정 예산으로 독립성 확보',
+            '지방감찰원: 지방 결산보고서 독점 작성, 지방의회 행정사무감사 의무 지원, 법정비율 자동예산 확보'
+          ],
+          composition: [
+            '중앙 행정부처에서 내려오는 수직 지휘선을 완전히 절단하고 각 광역 단위에 독립 4권 모듈 구축',
+            '중앙고시원과는 「표준 공유(점선)」만 유지하고, 지방감찰원은 압력 발생 시 중앙감찰원으로 「비상 이첩 핫라인」 가동',
+            '청사 물리적 분리 및 외부 위원 쿼터제로 지역 온정주의 차단'
+          ],
+          checksExercised: [
+            '지역 내 4권 순환 견제: 의회(예산편성) ↔ 단체장(집행/거부) ↔ 지방고시원(실적인사) ↔ 지방감찰원(결산·비리감찰)',
+            '광역 A ↔ 광역 B 수평 교차감찰: 인접 타 지역 감찰원이 장부와 비리를 교차 감사하여 "팔이 안으로 굽는" 현상 원천 차단',
+            '광역 간 인허가 공무원 순환 교류: 장기 토착화 및 지역 토호 카르텔 분쇄'
+          ],
+          checksReceived: [
+            '타 지역 광역 감찰원 및 중앙감찰원의 이중 교차 감찰',
+            '전국 통합 투명 거버넌스 시스템에 결재·감찰 보고서 의무 공개(타 지역 시민의 원격 감시)',
+            '주민 감사 청구(중앙/사법부 직접 접수 가능), 시민 예산 배심원단 승인 및 지방세 환급 소송권'
+          ]
+        },
+        sovereign: {
+          title: '전체 국민 (主權者 · 제6의 권력)',
+          subtitle: '구 국민대회를 대체하는 분산된 직접 주권 통제망',
+          color: 'dark',
+          modeNote: (mode === 'presidential' || mode === 'semi')
+            ? '현재 체제에서는 중앙 양원·지방의회뿐 아니라 대통령까지 국민이 직접 선거로 선출하여 행정적 정당성을 직접 부여합니다.'
+            : '현재 체제에서는 중앙 양원(권역비례 민의원 · 소선거구 헌법원)과 지방의회 직접 선거를 통해 대의 정당성을 구성합니다.',
+          powers: [
+            '직접 선거권: 권역별 비례 민의원, 소선거구 헌법원, 지방의회 및 (직선 체제 시) 대통령 직접 선출',
+            '국민투표권(창제·복결): 헌법 개정안 및 국가 중대 정책을 국민대회 대행 없이 국민이 직접 최종 확정',
+            '직접 소환권(The Kill Switch): 오권이 카르텔화되거나 고시·감찰원장이 중립성을 훼손할 때 직접 해임 투표 발의',
+            '시민 배심원단 & 정보공개 청구: 감찰원 무혐의 처분에 대한 재조사 명령권(Veto) 및 대형 사업 예산 심사 참여'
+          ],
+          composition: [
+            '특정 거대 기구(국민대회)에 주권을 위임·독점시키지 않고, 헌법적 절차와 시민 사회의 상시 참여로 주권을 분산 실현',
+            '근대 민주주의에서는 언론 자유·공청회·국민투표로, 현대에는 오픈데이터·디지털 투명 장부와 결합하여 작동'
+          ],
+          checksExercised: [
+            '입법·행정원: 정기 선거, 국민투표, 선출직 소환, 지방세 환급 행정소송',
+            '고시원·감찰원: 원장 직접 소환권, 시민 감찰 배심원단, 오픈데이터 및 종료 사건 기록 검증',
+            '다섯 권력 전체: "대카르텔" 담합 시 판을 뒤엎을 수 있는 최후의 비상 스위치 역할'
+          ],
+          checksReceived: [
+            '헌법적 절차와 사법부의 법치 통제: 일시적 포퓰리즘에 의한 소수자 인권 침해나 헌법 파괴를 헌법원(상원)과 사법원이 법적으로 제어',
+            '숙의 절차: 무작위 선발 시민 배심원단과 공청회를 통해 감성적 선동 대신 숙의적 판단 유도'
+          ]
+        }
+      };
+      return data[nodeKey] || data.executive;
+    }
+
+    // 색상 테마 유틸리티
+    const COLOR_MAP = {
+      indigo:  { bg: 'bg-indigo-50',  border: 'border-indigo-200',  title: 'text-indigo-900',  badge: 'bg-indigo-700 text-white',  dot: 'bg-indigo-600' },
+      teal:    { bg: 'bg-teal-50',    border: 'border-teal-200',    title: 'text-teal-900',    badge: 'bg-teal-700 text-white',    dot: 'bg-teal-600' },
+      blue:    { bg: 'bg-blue-50',    border: 'border-blue-200',    title: 'text-blue-900',    badge: 'bg-blue-700 text-white',    dot: 'bg-blue-600' },
+      crimson: { bg: 'bg-rose-50',    border: 'border-rose-200',    title: 'text-rose-900',    badge: 'bg-rose-700 text-white',    dot: 'bg-rose-600' },
+      amber:   { bg: 'bg-amber-50',   border: 'border-amber-200',   title: 'text-amber-900',   badge: 'bg-amber-700 text-white',   dot: 'bg-amber-600' },
+      slate:   { bg: 'bg-slate-100',  border: 'border-slate-300',   title: 'text-slate-900',   badge: 'bg-slate-700 text-white',   dot: 'bg-slate-600' },
+      dark:    { bg: 'bg-slate-900',  border: 'border-slate-700',   title: 'text-white',       badge: 'bg-amber-400 text-slate-900', dot: 'bg-slate-800' }
+    };
+
+    // 5. 렌더링 함수들
+    function renderMode() {
+      const cfg = MODE_CONFIG[state.mode];
+
+      // 툴바 버튼 활성 상태
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = active
+          ? 'mode-btn px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer bg-slate-900 text-white shadow-sm'
+          : 'mode-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-white/70';
+      });
+
+      // 상단 요약 바 업데이트
+      const badge = document.getElementById('mode-badge');
+      badge.textContent = cfg.name;
+      badge.className = `px-2.5 py-0.5 rounded-full font-bold ${cfg.badgeClass}`;
+      document.getElementById('mode-desc').textContent = cfg.desc;
+
+      // SVG 내부 텍스트 & 동적 블록 업데이트
+      document.getElementById('svg-mode-subtitle').textContent = cfg.subtitle;
+      document.getElementById('exec-header-badge').textContent = cfg.execBadge;
+      document.getElementById('exec-dynamic-content').innerHTML = cfg.execInnerSVG;
+      document.getElementById('edge-lower-to-exec').textContent = cfg.edgeLowerToExec;
+      document.getElementById('edge-exec-to-lower').textContent = cfg.edgeExecToLower;
+      document.getElementById('edge-upper-to-exec').textContent = cfg.edgeUpperToExec;
+      document.getElementById('edge-exec-to-upper').textContent = cfg.edgeExecToUpper;
+      document.getElementById('sov-pill-1').textContent = cfg.sovPill1;
+
+      // 대통령 직선 화살표 토글
+      const directPresEl = document.getElementById('edge-direct-president');
+      if (cfg.showDirectPresident) {
+        directPresEl.style.display = 'inline';
+        document.getElementById('edge-direct-president-label').textContent = cfg.directPresidentLabel;
+      } else {
+        directPresEl.style.display = 'none';
+      }
+
+      // 하단 비교표 해당 열 강조
+      document.querySelectorAll('[data-col-mode]').forEach(td => {
+        if (td.dataset.colMode === state.mode) {
+          td.classList.add('bg-indigo-50/50', 'font-medium');
+        } else {
+          td.classList.remove('bg-indigo-50/50', 'font-medium');
+        }
+      });
+
+      renderLayer();
+      renderInspector();
+    }
+
+    function renderLayer() {
+      // 레이어 필터 버튼 스타일
+      const layerStyles = {
+        all:            { active: 'bg-slate-900 text-white border-slate-900', idle: 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50' },
+        exam:           { active: 'bg-teal-700 text-white border-teal-700',   idle: 'bg-white text-teal-800 border-teal-200 hover:bg-teal-50' },
+        control:        { active: 'bg-rose-700 text-white border-rose-700',   idle: 'bg-white text-rose-800 border-rose-200 hover:bg-rose-50' },
+        exec_leg:       { active: 'bg-blue-700 text-white border-blue-700',   idle: 'bg-white text-blue-800 border-blue-200 hover:bg-blue-50' },
+        judicial_cross: { active: 'bg-indigo-700 text-white border-indigo-700', idle: 'bg-white text-indigo-800 border-indigo-200 hover:bg-indigo-50' },
+        local:          { active: 'bg-slate-700 text-white border-slate-700', idle: 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100' }
+      };
+
+      document.querySelectorAll('.layer-btn').forEach(btn => {
+        const key = btn.dataset.layer;
+        const st = layerStyles[key] || layerStyles.all;
+        const isActive = key === state.layer;
+        btn.className = `layer-btn px-2.5 py-1 text-xs font-semibold rounded-full border transition cursor-pointer ${isActive ? st.active : st.idle}`;
+      });
+
+      // SVG 요소 opacity 토글
+      document.querySelectorAll('#blueprint-svg [data-layers]').forEach(el => {
+        const layers = (el.dataset.layers || '').split(' ');
+        if (state.layer === 'all' || layers.includes(state.layer)) {
+          el.classList.remove('dimmed');
+        } else {
+          el.classList.add('dimmed');
+        }
+      });
+    }
+
+    function renderInspector() {
+      const info = getInspectorData(state.selectedNode, state.mode);
+      const theme = COLOR_MAP[info.color] || COLOR_MAP.blue;
+
+      // 빠른 선택 버튼 활성 상태
+      document.querySelectorAll('.quick-node-btn').forEach(btn => {
+        const active = btn.dataset.selectNode === state.selectedNode;
+        btn.className = active
+          ? 'quick-node-btn px-2 py-1.5 text-xs font-bold rounded-lg border transition cursor-pointer bg-slate-900 text-white border-slate-900 shadow-xs'
+          : 'quick-node-btn px-2 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900';
+      });
+
+      // SVG 활성 노드 외곽선 이동
+      const ring = NODE_RINGS[state.selectedNode];
+      const ringEl = document.getElementById('active-ring');
+      if (ring && ringEl) {
+        ringEl.setAttribute('x', ring.x);
+        ringEl.setAttribute('y', ring.y);
+        ringEl.setAttribute('width', ring.w);
+        ringEl.setAttribute('height', ring.h);
+        ringEl.setAttribute('rx', ring.rx);
+      }
+
+      const renderList = (items) => items.map(item => `
+        <li class="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+          <span class="w-1.5 h-1.5 rounded-full ${theme.dot} mt-1.5 shrink-0"></span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      const headerTextClass = info.color === 'dark' ? 'text-slate-300' : 'text-slate-600';
+
+      document.getElementById('inspector-body').innerHTML = `
+        <div class="p-3.5 rounded-xl border ${theme.bg} ${theme.border}">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold ${theme.title}">${info.title}</h2>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${theme.badge} shrink-0">기관 상세</span>
+          </div>
+          <p class="text-xs mt-1 font-medium ${headerTextClass}">${info.subtitle}</p>
+        </div>
+
+        ${info.modeNote ? `
+          <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-blue-900 leading-relaxed">
+            <div class="font-bold text-blue-800 mb-0.5">현재 체제(${MODE_CONFIG[state.mode].name}) 적용 특징</div>
+            ${info.modeNote}
+          </div>
+        ` : ''}
+
+        <div class="space-y-1.5">
+          <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded bg-slate-900 text-white text-[10px]">1</span>
+            핵심 권한
+          </h3>
+          <ul class="space-y-1.5 pl-0.5">${renderList(info.powers)}</ul>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded bg-slate-900 text-white text-[10px]">2</span>
+            구성 및 임명 방식 (독립성 보장)
+          </h3>
+          <ul class="space-y-1.5 pl-0.5">${renderList(info.composition)}</ul>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded bg-emerald-700 text-white text-[10px]">3</span>
+            행사하는 견제 (Checks Exercised)
+          </h3>
+          <ul class="space-y-1.5 pl-0.5">${renderList(info.checksExercised)}</ul>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-extrabold text-rose-900 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded bg-rose-700 text-white text-[10px]">4</span>
+            받는 견제 ("감시자를 누가 감시하는가")
+          </h3>
+          <ul class="space-y-1.5 pl-0.5">${renderList(info.checksReceived)}</ul>
+        </div>
+      `;
+    }
+
+    // 6. 토스트 알림 (alert() 대체)
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      const root = document.getElementById('toast-root');
+      root.innerHTML = `
+        <div class="toast-enter pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center gap-2 ${
+          isError
+            ? 'bg-rose-900 text-white border-rose-700'
+            : 'bg-slate-900 text-white border-slate-700'
+        }">
+          <span>${isError ? '⚠' : '✓'}</span>
+          <span>${message}</span>
+        </div>
+      `;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { root.innerHTML = ''; }, 3200);
+    }
+
+    // 7. SVG 직렬화 및 파일 저장 (SVG / 2x 고해상도 PNG)
+    function buildStandaloneSVGString() {
+      const svgEl = document.getElementById('blueprint-svg');
+      const clone = svgEl.cloneNode(true);
+      // 내보내기 그림에서는 점선 선택 포커스 링을 숨겨 교과서 도판처럼 깔끔하게 출력
+      const activeRing = clone.querySelector('#active-ring');
+      if (activeRing) activeRing.remove();
+
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('width', '1280');
+      clone.setAttribute('height', '1084');
+
+      const serializer = new XMLSerializer();
+      return '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(clone);
+    }
+
+    function exportSVG() {
+      try {
+        const svgStr = buildStandaloneSVGString();
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `수정오권분립_청사진_${state.mode}_${state.layer}.svg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`SVG 벡터 파일(${MODE_CONFIG[state.mode].name})이 저장되었습니다.`);
+      } catch (err) {
+        console.error(err);
+        showToast('SVG 저장 중 오류가 발생했습니다.', true);
+      }
+    }
+
+    function exportPNG() {
+      try {
+        const svgStr = buildStandaloneSVGString();
+        const dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const scale = 2; // 2560 x 2168 고해상도
+            const canvas = document.createElement('canvas');
+            canvas.width = 1280 * scale;
+            canvas.height = 1084 * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#F8FAFC';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, 1280, 1084);
+
+            canvas.toBlob(function (blob) {
+              if (!blob) {
+                showToast('PNG 생성에 실패했습니다. SVG 저장을 이용해 주세요.', true);
+                return;
+              }
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `수정오권분립_청사진_${state.mode}_${state.layer}.png`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+              showToast(`고해상도 PNG(2560×2168 · ${MODE_CONFIG[state.mode].name})가 저장되었습니다.`);
+            }, 'image/png');
+          } catch (canvasErr) {
+            console.error(canvasErr);
+            showToast('브라우저 보안 정책으로 PNG 변환이 제한되었습니다. SVG 저장을 이용해 주세요.', true);
+          }
+        };
+        img.onerror = function () {
+          showToast('이미지 렌더링 중 오류가 발생했습니다. SVG 저장을 이용해 주세요.', true);
+        };
+        img.src = dataUri;
+      } catch (err) {
+        console.error(err);
+        showToast('PNG 저장 준비 중 오류가 발생했습니다.', true);
+      }
+    }
+
+    // 8. 이벤트 바인딩 초기화
+    function init() {
+      // 정부 형태 전환 버튼
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          renderMode();
+        });
+      });
+
+      // 비교표 헤더 클릭으로도 정부 형태 전환
+      document.querySelectorAll('[data-switch-mode]').forEach(th => {
+        th.addEventListener('click', () => {
+          state.mode = th.dataset.switchMode;
+          renderMode();
+          showToast(`${MODE_CONFIG[state.mode].name} 모드로 청사진이 전환되었습니다.`);
+        });
+      });
+
+      // 레이어 필터 버튼
+      document.querySelectorAll('.layer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.layer = btn.dataset.layer;
+          renderLayer();
+        });
+      });
+
+      // SVG 노드 클릭 시 인스펙터 업데이트
+      document.querySelectorAll('#blueprint-svg .node-clickable').forEach(node => {
+        node.addEventListener('click', () => {
+          state.selectedNode = node.dataset.node;
+          renderInspector();
+        });
+      });
+
+      // 우측 빠른 기관 선택 버튼
+      document.querySelectorAll('.quick-node-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedNode = btn.dataset.selectNode;
+          renderInspector();
+        });
+      });
+
+      // 내보내기 버튼
+      document.getElementById('btn-export-svg').addEventListener('click', exportSVG);
+      document.getElementById('btn-export-png').addEventListener('click', exportPNG);
+
+      // 초기 렌더링
+      renderMode();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
